@@ -50,8 +50,8 @@ To work from a checkout instead, clone this repository straight into the `Mods` 
 | Open or close the tracker | Press **F4**, or choose **Options > LiveTracker** |
 | Open it during a run | Pause and choose **Options > LiveTracker**, or press **F4** |
 | Reveal undiscovered items | Turn on **Reveal undiscovered items** on the tracker's first screen |
-| Hide the run panel | **Mods > LiveTracker > Config**, untick **Show the panel during a run** |
-| Hide the deck sticker | **Mods > LiveTracker > Config**, untick **Show best stake on the deck pile** |
+| Hide the run panel | **Mods > LiveTracker > Config**, turn off **Show the panel during a run** |
+| Hide the deck sticker | **Mods > LiveTracker > Config**, turn off **Show best stake on the deck pile** |
 
 The run panel reads like this:
 
