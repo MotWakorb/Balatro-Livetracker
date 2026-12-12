@@ -1,0 +1,56 @@
+name: Build
+
+# Every push to main, pull request and manual run tests the mod and keeps the packaged zip as a
+# workflow artifact. Pushing a tag like v0.1.0 also publishes it as a GitHub release.
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      # Balatro runs on LuaJIT, so the tests do too.
+      - name: Install LuaJIT
+        run: sudo apt-get update && sudo apt-get install -y luajit
+
+      - name: Check every Lua file parses
+        run: |
+          for file in $(git ls-files '*.lua'); do
+            luajit -bl "$file" > /dev/null || { echo "::error file=$file::does not parse"; exit 1; }
+          done
+
+      - name: Test
+        run: luajit tests/progress_test.lua
+
+      - name: Version
+        run: |
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+            echo "VERSION=${GITHUB_REF_NAME#v}" >> "$GITHUB_ENV"
+          else
+            echo "VERSION=0.0.$GITHUB_RUN_NUMBER" >> "$GITHUB_ENV"
+          fi
+
+      - name: Package
+        run: build/package.sh "$VERSION"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BalatroLiveTracker
+          path: dist/*.zip
+          if-no-files-found: error
+
+      - name: Create release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/*.zip --repo "$GITHUB_REPOSITORY" --title "$GITHUB_REF_NAME" --generate-notes

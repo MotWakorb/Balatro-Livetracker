@@ -1,0 +1,19 @@
+# Packaging output
+dist/
+
+# macOS and Windows clutter
+.DS_Store
+Thumbs.db
+[Dd]esktop.ini
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# Game files must never be committed: the mod uses them from the player's own install.
+*.love
+*.jkr
+Balatro.exe
+resources/textures/
+resources/fonts/

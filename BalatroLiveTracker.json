@@ -1,0 +1,15 @@
+{
+    "id": "BalatroLiveTracker",
+    "name": "Balatro LiveTracker",
+    "display_name": "LiveTracker",
+    "author": ["MotWakorb"],
+    "description": "Shows how far you are from each completion milestone and exactly what is still missing, plus a run panel that tells you what winning this run would add.",
+    "prefix": "blt",
+    "main_file": "main.lua",
+    "priority": 0,
+    "badge_colour": "3A7BD5",
+    "badge_text_colour": "FFFFFF",
+    "version": "0.1.0",
+    "dependencies": ["Steamodded (>=1.0.0~BETA-0827c)"],
+    "icon_path": "icon.png"
+}
