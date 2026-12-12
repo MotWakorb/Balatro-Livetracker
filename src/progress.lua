@@ -1,4 +1,4 @@
--- Completion maths. No UI in here, so the tests can run it under plain Lua against a fake `G`.
+-- Completion math. No UI in here, so the tests can run it under plain Lua against a fake `G`.
 --
 -- Everything is counted the way the game counts it (set_profile_progress and
 -- set_discover_tallies in the game's misc_functions.lua), and stake wins are read through the

@@ -314,7 +314,7 @@ local definitions = {}
 
 function definitions.hub()
     -- Refresh the tallies the game keeps in the profile; its progress box reads them.
-    G.focused_profile = G.SETTINGS.profile -- the progress box colours itself by this
+    G.focused_profile = G.SETTINGS.profile -- the progress box colors itself by this
     set_discover_tallies()
     set_profile_progress()
     local summary = Progress.summary()

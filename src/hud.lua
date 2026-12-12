@@ -19,7 +19,7 @@ local function loc(key, ...)
     return localize('blt_' .. key)
 end
 
---- What winning this run would add, in full, as { text, colour } pairs (the first is a title). `status` is Progress.run_status().
+--- What winning this run would add, in full, as { text, color } pairs (the first is a title). `status` is Progress.run_status().
 function HUD.lines(status)
     local good, plain, dim = G.C.GREEN, G.C.UI.TEXT_LIGHT, G.C.JOKER_GREY -- shown on the tracker's first screen
     local lines = { { '', plain } }
@@ -137,7 +137,7 @@ local function refresh()
     HUD.remove()
     HUD.box = UIBox {
         definition = definition(goal, k),
-        -- Below the consumables in the top right, pushed out towards the screen edge so it stays
+        -- Below the consumables in the top right, pushed out toward the screen edge so it stays
         -- clear of the blind selection and the shop.
         config = G.consumeables and { align = 'bm', offset = { x = (G.consumeables.T.w - PANEL_WIDTH * k) / 2 + 0.6, y = 0.5 }, major = G.consumeables, bond = 'Weak' }
             or { align = 'cri', offset = { x = 0.6, y = 0 }, major = G.ROOM_ATTACH, bond = 'Weak' },

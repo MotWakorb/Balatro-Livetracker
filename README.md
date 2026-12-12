@@ -7,7 +7,7 @@ what winning that run would add.
 - The same **progress percentage** the game shows on its Stats screen, with the four tallies behind
   it (Collection, Challenges, Joker Stickers, Deck Stake Wins).
 - A button for each milestone: **Completionist**, **Completionist+**, **Completionist++** and
-  **Challenges**. Each opens a list of what counts towards it.
+  **Challenges**. Each opens a list of what counts toward it.
 - **Not done / Done / All** filter in every list.
 - Completionist is split by item type: Jokers, Tarot, Planet and Spectral cards, Vouchers, Booster
   Packs, Editions, Decks, Blinds and Tags, each with its own count.
@@ -49,7 +49,7 @@ To work from a checkout instead, clone this repository straight into the `Mods` 
 |---|---|
 | Open or close the tracker | Press **F4**, or choose **Options > LiveTracker** |
 | Open it during a run | Pause and choose **Options > LiveTracker**, or press **F4** |
-| Reveal undiscovered items | Tick **Reveal undiscovered items** on the tracker's first screen |
+| Reveal undiscovered items | Turn on **Reveal undiscovered items** on the tracker's first screen |
 | Hide the run panel | **Mods > LiveTracker > Config**, untick **Show the panel during a run** |
 | Hide the deck sticker | **Mods > LiveTracker > Config**, untick **Show best stake on the deck pile** |
 
@@ -65,7 +65,7 @@ To make the panel larger or smaller, set `hud_scale` in the mod's saved settings
 (`config/BalatroLiveTracker.jkr` in Balatro's save folder): `1` is normal, `0.7` smaller, `1.3`
 larger.
 
-Wins in challenge runs and seeded runs do not count towards deck stakes or joker stickers. This
+Wins in challenge runs and seeded runs do not count toward deck stakes or joker stickers. This
 follows the game.
 
 ## How completion is counted
@@ -105,7 +105,7 @@ All four together are 100% on the Stats screen.
 ## History
 
 This project began as a separate desktop app that read the save file from outside the game. That
-version has been retired in favour of the mod.
+version has been retired in favor of the mod.
 
 ## License
 
