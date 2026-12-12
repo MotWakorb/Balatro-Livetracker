@@ -102,37 +102,12 @@ All four together are 100% on the Stats screen.
   labels are in English.
 - **Controller**: not tested. The tracker is reachable from the Options menu.
 
-## Building from source
-
-There is nothing to compile: the mod is plain Lua loaded by Steamodded.
-
-```sh
-luajit tests/progress_test.lua   # or: lua tests/progress_test.lua. Balatro is not needed.
-build/package.sh 0.1.0           # dist/BalatroLiveTracker-0.1.0.zip
-```
-
-| Path | What it is |
-|---|---|
-| `BalatroLiveTracker.json` | The mod's description for Steamodded. |
-| `main.lua` | Entry point: loads the files below, the F4 key and the Config tab. |
-| `src/progress.lua` | The counting. No UI, so it is tested without the game. |
-| `src/ui.lua` | The tracker screens and the Options menu button. |
-| `src/marks.lua` | The deck sticker. |
-| `src/hud.lua` | The run panel. |
-| `config.lua` | Default settings. |
-| `localization/en-us.lua` | All text the mod adds. |
-| `tests/` | Tests for the counting, run against a small fake of the game's data. |
-| `build/package.sh` | Builds the release zip. |
-
-GitHub Actions tests and packages the mod on each push to `main` and each pull request (the zip is
-kept as a workflow artifact), and publishes it as a release when a `v*` tag is pushed.
-
 ## History
 
 This project began as a separate desktop app that read the save file from outside the game. That
 version has been retired in favour of the mod.
 
-## Licence
+## License
 
 Balatro LiveTracker is free software, released under the [GNU General Public License v3.0](LICENSE).
 
